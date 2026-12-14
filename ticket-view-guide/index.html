@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Update the support portal ticket view</title>
+<meta name="claude:search" content="A step-by-step screenshot walkthrough, in the style of a Scribe guide, showing how to open the Zendesk Help Center theme editor and edit the request_page.hbs template that controls how a ticket looks in the client support portal. Six numbered steps with highlighted screenshots, from Knowledge admin through Customize design, Edit code and Publish.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1b26);--ink:light-dark(#1c2a35,#e8f1f7);--soft:light-dark(#55636e,#a9bac6);--blue:#3399d6;--deep:light-dark(#0f4c75,#0a3552);--line:light-dark(#e2e9ee,#20384a);--card:light-dark(#f4f8fb,#122636);--hi:#f5f53a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Roboto,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+code{font-size:.92em;background:var(--card);border:1px solid var(--line);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+a{color:var(--blue)}
+header{background:var(--deep);color:#fff;padding:48px 20px 40px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+header .wrap{padding:0}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.08;margin:0 0 14px;font-weight:700}
+header p{margin:0;max-width:62ch;font-size:17px;color:#d6e8f4}
+.path{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;padding:0;list-style:none}
+.path li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 14px;font-size:14px}
+.path li:last-child{background:var(--hi);color:#1c2a35;border-color:var(--hi);font-weight:500}
+.note{margin:32px auto 8px;max-width:1000px;padding:0 20px}
+.note div{border-left:4px solid var(--blue);background:var(--card);padding:14px 18px;border-radius:0 8px 8px 0}
+.note strong{display:block;margin-bottom:2px}
+ol.steps{list-style:none;margin:0;padding:0}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;padding:36px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.num{width:48px;height:48px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px}
+.alt .num{background:transparent;color:var(--blue);border:2px solid var(--blue);font-size:15px}
+h2{font-size:22px;line-height:1.25;margin:8px 0 6px}
+.step p{margin:0 0 14px;color:var(--soft);max-width:68ch}
+.step p b{color:var(--ink);font-weight:500}
+figure{margin:0}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 24px rgba(15,76,117,.12)}
+.tag{display:inline-block;font-size:13px;font-weight:500;color:var(--blue);margin-bottom:2px}
+.finish{background:var(--card);margin-top:16px;padding:36px 0 44px}
+.finish h2{font-size:26px;margin-top:0}
+.finish ul{margin:10px 0 0;padding-left:20px;max-width:72ch}
+.finish li{margin-bottom:8px}
+@media(max-width:600px){.step{grid-template-columns:minmax(0,1fr);gap:8px}.num{width:40px;height:40px;font-size:17px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Update the client support portal ticket view</h1>
+    <p>The page a client sees when they open one of their tickets in the Deighton Support Portal is built from the <code style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff">request_page.hbs</code> template in the live Help Center theme. Follow these steps to open it and make changes.</p>
+    <ul class="path" aria-label="Route">
+      <li>Knowledge admin</li><li>Customize design</li><li>Pilot Theme → Customize</li><li>Edit code</li><li>request_page.hbs</li>
+    </ul>
+  </div>
+</header>
+
+<div class="note"><div><strong>Before you start</strong>You need Help Center manager (Knowledge admin) access. Pilot Theme is the <b>live</b> theme, so anything you publish is seen by clients straight away.</div></div>
+
+<main class="wrap">
+<ol class="steps">
+
+  <li class="step">
+    <div class="num">1</div>
+    <div>
+      <h2>Open Knowledge admin from the support portal</h2>
+      <p>Go to <a href="https://support.deighton.com/hc/en-us">support.deighton.com/hc/en-us</a> while signed in as an agent, then click <b>Knowledge admin</b> in the top bar.</p>
+      <figure><img src="img/01-knowledge-admin.png" width="735" height="424" alt="Deighton Support Portal home page with the Knowledge admin button highlighted in the top-right bar" loading="lazy"></figure>
+    </div>
+  </li>
+
+  <li class="step alt">
+    <div class="num">or</div>
+    <div>
+      <span class="tag">Alternative route</span>
+      <h2>Switch to Knowledge from the agent workspace</h2>
+      <p>If you are already working a ticket in <b>deighton.zendesk.com</b>, open the product menu at the top left (it shows <b>Support</b>) and choose <b>Knowledge</b>. This lands you in the same place as step 1.</p>
+      <figure><img src="img/02-product-switcher.png" width="438" height="758" alt="Zendesk product switcher open over a ticket, with Knowledge highlighted" loading="lazy" style="max-width:340px"></figure>
+    </div>
+  </li>
+
+  <li class="step">
+    <div class="num">2</div>
+    <div>
+      <h2>Click Customize design</h2>
+      <p>In Knowledge admin, click the palette icon in the left sidebar. Its tooltip reads <b>Customize design</b>.</p>
+      <figure><img src="img/03-customize-design.png" width="1125" height="542" alt="Knowledge admin home page with the Customize design palette icon highlighted in the left sidebar" loading="lazy"></figure>
+    </div>
+  </li>
+
+  <li class="step">
+    <div class="num">3</div>
+    <div>
+      <h2>Customize the live theme</h2>
+      <p>On the Themes page, find the card under <b>Live theme</b> — <b>Pilot Theme</b> — and click <b>Customize</b>.</p>
+      <figure><img src="img/04-themes-customize.png" width="727" height="672" alt="Themes page showing Pilot Theme marked Live, with the Customize link highlighted" loading="lazy"></figure>
+    </div>
+  </li>
+
+  <li class="step">
+    <div class="num">4</div>
+    <div>
+      <h2>Click Edit code</h2>
+      <p>The theme settings open beside a preview of the portal. Click <b>Edit code</b> at the bottom right to open the template files.</p>
+      <figure><img src="img/05-edit-code.png" width="1150" height="758" alt="Pilot Theme settings with the portal preview, and the Edit code button highlighted next to Publish" loading="lazy"></figure>
+    </div>
+  </li>
+
+  <li class="step">
+    <div class="num">5</div>
+    <div>
+      <h2>Open request_page.hbs and make your change</h2>
+      <p>In the file list on the left, scroll to the templates and click <b>request_page.hbs</b>. This is the ticket view: the subject and status badge, the comment thread, the reply box and the ticket details sidebar. Make your edits in the code panel.</p>
+      <figure><img src="img/06-request-page.png" width="1149" height="758" alt="Theme code editor with request_page.hbs selected in the file list and its Handlebars code open" loading="lazy"></figure>
+    </div>
+  </li>
+
+  <li class="step">
+    <div class="num">6</div>
+    <div>
+      <h2>Preview, then Publish</h2>
+      <p>Use the <b>Preview</b> link above the file list to open a test ticket and check the result. When it looks right, click <b>Publish</b> at the top right of the code panel. The change goes live on the portal immediately.</p>
+    </div>
+  </li>
+
+</ol>
+</main>
+
+<section class="finish">
+  <div class="wrap">
+    <h2>Good to know</h2>
+    <ul>
+      <li>Styling for the ticket view lives in <code>style.css</code>, and any behaviour in <code>script.js</code> — both are at the bottom of the same file list.</li>
+      <li>For larger changes, copy the theme first (the <b>⋮</b> menu on the theme card), edit the copy, and set it live once it is tested.</li>
+      <li>The ticket list a client sees (My requests) is a different template: <code>requests_page.hbs</code>. The new ticket form is <code>new_request_page.hbs</code>.</li>
+      <li>Keep Handlebars helpers such as <code>{{request.subject}}</code> and <code>{{breadcrumbs}}</code> intact; the editor will refuse to publish if the template has an error.</li>
+    </ul>
+  </div>
+</section>
+</body>
+</html>
